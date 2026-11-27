@@ -21,6 +21,7 @@ def valid_names():
 def inventory_with_items():
     items = [
         Item("Apple", 10),
+        Item("APPLE JUICE", 3), # для задания 1
         Item("Banana", 5),
         Item("Milk", 2, "2025-12-31"),
     ]
@@ -123,8 +124,15 @@ def test_inventory_add_item_invalid():
         inv.add_item("NotAnItem")
 
 
+# для задания 1
 @pytest.mark.parametrize("query, expected_count", [
-    ('a', 2), ("milk", 1), ("xyz", 0), ("", 0)
+    ("apple", 2),
+    ("APPLE", 2),
+    ("ApPlE jUiCe", 1),
+    ("an", 1),
+    ("ilk", 1),
+    ("xyz", 0),
+    ("", 0),
 ])
 
 def test_inventory_search(inventory_with_items, query, expected_count):
@@ -134,6 +142,12 @@ def test_inventory_search(inventory_with_items, query, expected_count):
 def test_inventory_total_quantity(inventory_with_items):
     total = inventory_with_items.total_quantity()
     assert total == 10 + 5 + 2
+
+# для задания 1
+def test_inventory_search_empty_inventory():
+    inv = Inventory()
+    assert inv.search("apple") == []
+    assert inv.search("") == []
 
 def test_inventory_total_quantity_empty():
     inv = Inventory()
