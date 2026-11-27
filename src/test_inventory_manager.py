@@ -152,3 +152,44 @@ def test_inventory_search_empty_inventory():
 def test_inventory_total_quantity_empty():
     inv = Inventory()
     assert inv.total_quantity() == 0
+
+
+
+# 2 задание
+@pytest.fixture
+def item_factory():
+    def _make_item(name, quantity, expiration_date=None):
+        return Item(name, quantity, expiration_date)
+    return _make_item
+
+# проверка корректности атрибутов
+@pytest.mark.parametrize("name, quantity, expiration_date", [
+    ("Apple", 10, "2025-12-31"),
+    ("Milk", 2, None),
+    ("Bread", 5, "2026-01-15"),
+])
+def test_item_factory_attributes(item_factory, name, quantity, expiration_date):
+    item = item_factory(name, quantity, expiration_date)
+    assert item.name == name
+    assert item.quantity == quantity
+    assert item.expiration_date == expiration_date
+
+# создание новых объектов
+def test_item_factory_creates_new_objects(item_factory):
+    item1 = item_factory("Apple", 10, "2025-12-31")
+    item2 = item_factory("Apple", 10, "2025-12-31")
+    
+    assert item1 is not item2
+
+# использование фабрики для теста класса Item
+def test_item_factory_add_stock(item_factory):
+    item = item_factory("Orange", 5)
+    item.add_stock(3)
+    assert item.quantity == 8
+
+def test_item_factory_is_expired(item_factory):
+    item = item_factory("Old Milk", 1, "2020-01-01")
+    assert item.is_expired() is True
+
+    item2 = item_factory("Fresh Milk", 1, "2099-12-31")
+    assert item2.is_expired() is False
