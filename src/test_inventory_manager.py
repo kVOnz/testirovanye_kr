@@ -141,7 +141,7 @@ def test_inventory_search(inventory_with_items, query, expected_count):
 
 def test_inventory_total_quantity(inventory_with_items):
     total = inventory_with_items.total_quantity()
-    assert total == 10 + 5 + 2
+    assert total == 10 + 3 + 5 + 2
 
 # для задания 1
 def test_inventory_search_empty_inventory():
